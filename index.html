@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FaltaZero — Calculadora de Faltas</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="wrapper">
+    <header>
+      <div class="tag">Ferramenta Acadêmica</div>
+      <h1>Calcula<em>dor</em><br/>de Faltas</h1>
+      <p class="subtitle">Descubra exatamente quantas faltas você ainda pode ter em cada matéria antes de reprovar por frequência.</p>
+    </header>
+
+    <div class="card" style="animation-delay: 0.05s">
+      <div class="card-header">
+        <div class="card-icon">⚙️</div>
+        <span class="card-title">Configuração do Semestre</span>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Total de Semanas</label>
+            <input type="number" id="semanas" placeholder="Ex: 18" min="1" max="52" value="18"/>
+          </div>
+          <div class="field">
+            <label>Aulas por Semana (padrão)</label>
+            <input type="number" id="aulasSemanaPadrao" placeholder="Ex: 2" min="1" max="10" value="2"/>
+          </div>
+          <div class="field full">
+            <label>Limite de Faltas Permitido</label>
+            <div class="range-group">
+              <input type="range" id="limiteRange" min="5" max="40" step="5" value="25"/>
+              <span class="range-value" id="limiteDisplay">25%</span>
+              <input type="hidden" id="limiteHidden" value="25"/>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:6px; flex-wrap: wrap;">
+              <button onclick="setLimite(25)" class="btn-add" style="width:auto; padding:5px 14px; margin:0;">25%</button>
+              <button onclick="setLimite(30)" class="btn-add" style="width:auto; padding:5px 14px; margin:0;">30%</button>
+              <button onclick="setLimite(33)" class="btn-add" style="width:auto; padding:5px 14px; margin:0;">33%</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="animation-delay: 0.1s">
+      <div class="card-header">
+        <div class="card-icon">📚</div>
+        <span class="card-title">Suas Matérias</span>
+      </div>
+      <div class="card-body">
+        <div class="materias-list" id="materiasList"></div>
+        <button class="btn-add" onclick="addMateria()">+ Adicionar Matéria</button>
+        <hr class="divider"/>
+        <button class="btn-calc" onclick="calcular()">→ Calcular Meu Limite de Faltas</button>
+      </div>
+    </div>
+
+    <div class="card" id="results">
+      <div class="results-header">
+        <div class="results-title">Resultado por Matéria</div>
+      </div>
+      <div class="summary-bar" id="summaryBar"></div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </div>
+
+    <div class="footnote">
+      <p>
+        <strong>Como funciona?</strong> O cálculo segue a regra geral: você só pode faltar até
+        <strong id="limiteTexto">25%</strong> do total de aulas de cada matéria.
+        Por exemplo, numa matéria com 36 aulas, seu limite é de <strong>9 faltas</strong> (36 × 0.25 = 9).
+        O valor é sempre arredondado para baixo (floor), sendo conservador. © 2026 @mpl.dev Todos os direitos reservados.
+        
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
